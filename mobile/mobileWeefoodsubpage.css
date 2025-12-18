@@ -1,0 +1,460 @@
+:root {
+  --bg-color: #FFF6E5;
+  --bracket-color: #E8E3C9;
+  --light-green: #728A42;
+  --dark-green: #334C00;
+  --orange: #E55D19;
+
+   --nav-max: 430px;
+  --nav-height: 60px;
+  --nav-radius: 10px;
+
+  --shadow: 0 4px 4px rgba(0,0,0,.25);
+  --shadow-strong: 0 0 15px rgba(0,0,0,.40);}
+
+* { box-sizing: border-box; }
+
+html, body { overflow-y: auto; }
+body { padding-top: var(--nav-height); }
+
+body{
+  margin: 0;
+  background: var(--bg-color);
+  font-family: Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  padding-top: var(--nav-height);}
+.m-header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: transparent;
+}
+
+
+/*----------------------nav bar-------------------- */
+.nav{
+  width: min(100%, var(--nav-max));
+  height: var(--nav-height);
+  margin: 0 auto;
+  background: var(--bg-color);
+  box-shadow: var(--shadow);
+  border-bottom-left-radius: var(--nav-radius);
+  border-bottom-right-radius: var(--nav-radius);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 8px;
+  position: relative;
+  overflow: visible;
+}
+/* eco-tips */
+.eco{
+  position: absolute;
+  right: 95px;
+  top: 15px;
+  transform: rotate(11deg);
+  transform-origin: top left;
+  font-family: "Just Me Again Down Here", cursive;
+  font-size: 20px;
+  line-height: 14.32px;
+  color: var(--dark-green);
+  pointer-events: none;
+}
+/* lang box */
+.lang{
+  width: 70px;
+  height: 60px;
+  background: var(--light-green);
+  color: #E8E3C9;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  border-bottom-left-radius: var(--nav-radius);
+  border-bottom-right-radius: var(--nav-radius);
+  box-shadow: var(--shadow-strong);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 400;
+  padding-top: 5px;
+}
+/* responsive */
+@media (max-width: 380px){
+  .lang{ width: 66px; height: 82px; }
+  .eco{ right: 102px; }}
+
+
+/* left side+hamburger */
+.nav-left{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home{
+  width: 50px;
+  height: var(--nav-height);
+  display: grid;
+  place-items: center;
+}
+.home img{
+  display: block;
+  width: 20px;
+  height: auto;
+}
+
+/* HAMBURGER:*/
+.menu-btn{
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* miid line */
+.menu-bars{
+  position: relative;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--dark-green);
+}
+
+/* top bottom line */
+.menu-bars::before,
+.menu-bars::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--dark-green);
+}
+.menu-bars::before{top: -6px;}
+.menu-bars::after{top: 6px;}
+
+
+/* ---------- SLIDE MENU ---------- */
+.menu-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.35);
+  z-index: 1200;
+}
+
+.menu{
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background: var(--bg-color);
+  box-shadow: 4px 0 18px rgba(0,0,0,.25);
+  z-index: 1300;
+
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  transform: translateX(-100%);
+  transition: transform .22s ease;
+}
+
+.menu.is-open{
+  transform: translateX(0);
+}
+
+.menu-close{
+  align-self: flex-end;
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--dark-green);
+}
+
+.menu-link{
+  display: block;
+  padding: 10px;
+  padding-left: 10px;
+  padding-right: 20px;
+  border-radius: 10px;
+  background: var(--bracket-color);
+  color: var(--dark-green);
+  text-decoration: none;
+
+  font-family: Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+}
+/* ------------------------- slide menu and hamburger end ------------------- */
+
+
+/* -----------------top section-------------------- */
+.weefood-section{
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding: 16px 14px 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "hero big"
+    "img2 img3";
+  gap: 10px;
+  color: var(--dark-green);
+}
+
+.weefood-hero{
+  grid-area: hero;
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+.weefood-title{
+  margin: 0;
+  font-family: Anton, sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.weefood-subtitle{
+  margin: 0;
+  font-family: "Just Me Again Down Here", cursive;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 14px;
+  margin-bottom: 30px;
+  margin-top: 10px;
+}
+.weefood-text{
+  margin: 0;
+  font-family: Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+/* important: images go out from wrapper and are making grid */
+.weefood-images{
+  display: contents;
+}
+
+.weefood-img-big{
+  grid-area: big;
+  width: 100%;
+  height: 170px;          
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+.weefood-images > img:nth-child(2){
+  grid-area: img2;
+}
+.weefood-images > img:nth-child(3){
+  grid-area: img3;
+}
+.weefood-img{
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+@media (max-width: 340px){
+  .weefood-section{grid-template-columns: 1fr;grid-template-areas:
+      "hero"
+      "big"
+      "img2"
+      "img3";}
+  .weefood-img-big{ height: 200px; }
+  .weefood-img{ height: 150px; }}
+
+  /* ---------------------------------stripy--------------------------- */
+.explore-strip {
+  max-width: 100%;
+  margin: 0px auto 0px;
+  padding: 0px 0px;
+  background: var(--light-green);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;}
+
+.explore-strip p {
+  margin: 0;
+  color: #fff;
+  font-family: Roboto;
+  font-size: 10px;
+  line-height: 25px;
+  text-align: center;
+  white-space: nowrap;}
+
+  .explore-strip2 {
+  max-width: 100%;
+  margin: 0px auto 0px;
+  padding: 0px 0px;
+  background: var(--light-green);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;}
+
+.explore-strip2 p {
+  margin: 0;
+  color: #fff;
+  font-family: Roboto;
+  font-size: 10px;
+  line-height: 25px;
+  text-align: center;
+  white-space: nowrap;}
+
+/*----------------------what to expect section---------------------->
+/* ================= WHAT TO EXPECT (MOBILE) ================= */
+.expect{
+  width: min(100%, 430px);
+  margin: 25px auto 0;
+  padding: 0 14px
+}
+
+.expect-title{
+  margin: 0 0 10px;
+  color: var(--dark-green);
+  font-family: Anton, sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 30px;
+  text-align: center;
+}
+
+.expect-box{
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.expect-text{
+  margin: 0;
+  text-align: center;
+  color: var(--dark-green);
+  font-family: Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 15px;
+}
+
+
+.weefood-subpage-png{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: 18px auto 24px;
+}
+
+.weefood-subpage-png__img{
+  width: 100%;
+  max-width: 430px;
+  height: auto;
+  display: block;
+  margin-bottom: 30px;
+}
+
+/* ----------------------foooooooooter------------------ */
+.footer{
+  background: var(--light-green);
+  color: var(--dark-green);
+  margin-top: 0px;
+  padding: 18px 0 22px;
+}
+.footer-inner{
+  width: min(100%, 430px);
+  margin: 0 auto;
+  padding-left:40px;
+  padding-right: 10px;
+}
+.footer-block + .footer-block{
+  margin-top: 22px;
+}
+.footer-heading{
+  margin: 0 0 10px;
+  text-align: center;
+  color: var(--bg-color);
+  font-family: Roboto, system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+.footer-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+}
+.footer-col{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-col--links{
+    padding-left: 28px;
+}
+.footer-row{
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.footer-icon{
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin-top: 2px;
+}
+.footer-text{
+  margin: 0;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--dark-green);
+}
+.footer-time{
+  float: right;
+  margin-left: 20px;
+}
+
+/* right column links */
+.footer-col--links{
+  gap: 12px;
+}
+.footer-link{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--dark-green);}
+
+.footer-link:active{
+  transform: scale(0.99);}
+
+@media (max-width: 340px){
+  .footer-grid{
+    grid-template-columns: 1fr;}
+  .footer-time{
+    float: none;
+    display: inline-block;
+    margin-left: 6px;}
+}
+
+
