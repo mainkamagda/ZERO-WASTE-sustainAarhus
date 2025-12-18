@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ZERO-WASTE SustainAarhus</title>
+  <meta http-equiv="refresh" content="0; url=./desktop/">
+  <script>
+    // proste przekierowanie: telefon -> mobile, reszta -> desktop
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    window.location.replace(isMobile ? "./mobile/" : "./desktop/");
+  </script>
+</head>
+<body>
+  <noscript>
+    <p>
+      <a href="./mobile/">Open mobile version</a> |
+      <a href="./desktop/">Open desktop version</a>
+    </p>
+  </noscript>
+</body>
+</html>
